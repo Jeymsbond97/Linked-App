@@ -1,0 +1,14 @@
+{
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/DerivedData": true
+  },
+  "swift.path": "/usr/bin/swift",
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "terminal.integrated.env.osx": {
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/Applications/Xcode.app/Contents/Developer/usr/bin:${env:PATH}",
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+  },
+  "sweetpad.xcodePath": "/Applications/Xcode.app",
+  "sweetpad.developerDir": "/Applications/Xcode.app/Contents/Developer"
+}

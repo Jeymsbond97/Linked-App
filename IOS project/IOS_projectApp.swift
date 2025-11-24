@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct IOS_projectApp: App {
@@ -13,5 +14,6 @@ struct IOS_projectApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [LinkItem.self, Tag.self, Category.self, User.self])
     }
 }

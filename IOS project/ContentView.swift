@@ -6,19 +6,25 @@
 //
 
 import SwiftUI
+import SwiftData
 
+/// Root view that handles authentication and main app
 struct ContentView: View {
+    @Environment(\.modelContext) private var modelContext
+    @StateObject private var userViewModel = UserViewModel()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if userViewModel.isAuthenticated {
+                MainTabView()
+                    .environmentObject(userViewModel)
+            } else {
+                AuthView(modelContext: modelContext, userViewModel: userViewModel)
+            }
         }
-        .padding()
+        .onAppear {
+            // Update userViewModel with correct modelContext
+            userViewModel.modelContext = modelContext
+        }
     }
-}
-
-#Preview {
-    ContentView()
 }

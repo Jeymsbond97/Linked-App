@@ -1,0 +1,54 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "sweetpad: build-and-run",
+            "type": "shell",
+            "command": "cd \"${workspaceFolder}\" && export DEVELOPER_DIR=\"/Users/tokhirbek/Downloads/Xcode-beta.app/Contents/Developer\" && export PATH=\"$DEVELOPER_DIR/usr/bin:$PATH\" && xcodebuild -project \"IOS project.xcodeproj\" -scheme \"IOS project\" -destination 'platform=macOS' clean build",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "focus": true
+            },
+            "problemMatcher": {
+                "owner": "swift",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            }
+        },
+        {
+            "label": "sweetpad: debugging-launch",
+            "type": "shell",
+            "command": "cd \"${workspaceFolder}\" && export DEVELOPER_DIR=\"/Users/tokhirbek/Downloads/Xcode-beta.app/Contents/Developer\" && export PATH=\"$DEVELOPER_DIR/usr/bin:$PATH\" && xcodebuild -project \"IOS project.xcodeproj\" -scheme \"IOS project\" -destination 'platform=macOS' build",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "focus": true
+            },
+            "problemMatcher": {
+                "owner": "swift",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            }
+        }
+    ]
+}
